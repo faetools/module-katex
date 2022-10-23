@@ -28,3 +28,5 @@ dist/
 
 # macOS files
 *.DS_Store
+
+exampleSite/public/

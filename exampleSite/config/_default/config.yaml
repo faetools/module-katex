@@ -1,0 +1,4 @@
+title: Example Katex Site
+module:
+  imports:
+    - path: github.com/faetools/module-katex
