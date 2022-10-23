@@ -1,0 +1,5 @@
+name: module-katex
+version: 0.0.1
+repoType: HugoModule
+team: firestarters
+devToolVersion: 0.0.22
