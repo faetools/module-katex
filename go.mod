@@ -1,3 +1,3 @@
 module github.com/faetools/module-katex
 
-go 1.18
+go 1.19
