@@ -172,7 +172,7 @@
 		{{ if hugo.IsProduction }}
 			{{ $options := dict }}
 			{{ if $texUsed }}
-				{{ $options = dict "config" "tex/postcss.config.js" }}
+				{{ $options = dict "config" "katex-postcss.config.js" }}
 			{{ end }}
 			{{ $bundle = $bundle | resources.PostCSS $options }}
 		{{ end }}
