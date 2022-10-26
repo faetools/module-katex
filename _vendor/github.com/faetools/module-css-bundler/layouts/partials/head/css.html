@@ -1,0 +1,35 @@
+{{ $bundles := partialCached "css-bundles" . .Lang }}
+
+<!-- Find out if we have a print stylesheet. -->
+{{ $hasPrint := false }}
+{{ range $key, $bundle := $bundles }}
+	{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+	{{ if or (not $sc) ($.HasShortcode $sc) }}
+		{{ if hasPrefix $key "print" }}
+			{{ $hasPrint = true }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+<!-- Connect the stylesheet, separate links for main, tablet, and desktop. -->
+{{ range $key, $bundle := $bundles }}
+	{{ $medium := index (split $key "-") 0 }}
+	{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+	{{ if or (not $sc) ($.HasShortcode $sc) }}
+		{{ if eq $medium "main" }}
+			<link rel="stylesheet"{{ if $hasPrint }} media="screen"{{ end }} href="{{ .RelPermalink }}">
+		{{ else if eq $medium "tablet" }}
+			{{ $min := $.Site.Params.Style.MinTablet | default "600px" }}
+			<link rel="stylesheet" media="screen and (min-width: {{ $min }})" href="{{ .RelPermalink }}">
+		{{ else if eq $medium "desktop" }}
+			{{ $min := $.Site.Params.Style.MinDesktop | default "900px" }}
+			<link rel="stylesheet"  media="screen and (min-width: {{ $min }})" href="{{ .RelPermalink }}">
+		{{ else if eq $medium "print" }}
+			<link rel="stylesheet" media="print" href="{{ .RelPermalink }}">
+		{{ else }}
+			{{ errorf "unknown medium %q" $medium }}
+		{{ end }}
+	{{ end }}
+{{ end }}

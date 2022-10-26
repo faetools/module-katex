@@ -1,6 +1,5 @@
 <!-- TODO to be deleted in favor of JS and CSS bundler -->
 {{- if .HasShortcode "tex" }}
-<link rel="stylesheet" href="{{ .Site.BaseURL }}katex/katex.css">
 <script defer src="{{ .Site.BaseURL }}katex/katex.js"></script>
 <script defer src="{{ .Site.BaseURL }}katex/auto-render.js" onload="renderMathInElement(document.body)"></script>
 {{- end }}
