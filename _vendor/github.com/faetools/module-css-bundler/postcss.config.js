@@ -24,6 +24,8 @@ module.exports = {
 		// add needed fonts, i.e. links to Google fonts
 		'postcss-font-magician': {},
 
+		'postcss-font-display': { display: 'swap', replace: false },
+
 		// TODO find a way to generate pngs from svg to use as fallback, similar to:
 		// https://github.com/justim/postcss-svg-fallback
 
