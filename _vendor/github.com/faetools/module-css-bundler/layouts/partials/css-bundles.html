@@ -187,11 +187,13 @@
 		{{ range findRE "url\\(([^)]+)\\)" $bundle.Content }}
 			{{ $url := . |
 				strings.TrimPrefix "url(" |
-				strings.TrimSuffix ")" |
-				relURL }}
+				strings.TrimSuffix ")" }}
 
-			{{ $asset := resources.Get $url }}
-			{{ if not $asset }}
+			{{ $asset := resources.Get (relURL $url) }}
+			{{ with $asset }}
+				{{ .Publish }}
+				{{ $url = relURL $url }}
+			{{ else }}
 				{{ $asset = resources.GetRemote $url }}
 			{{ end }}
 
