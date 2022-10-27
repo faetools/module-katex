@@ -4,6 +4,7 @@
     "cssnano": "^5.1.13",
     "cssnano-preset-advanced": "^5.3.8",
     "postcss-cli": "^10.0.0",
+    "postcss-font-display": "^0.3.0",
     "postcss-font-magician": "^3.0.0"
   },
   "devDependencies": {

@@ -123,8 +123,8 @@
 {{ $converted := newScratch }}
 
 <!-- Convert all files to CSS. -->
-{{ range $medium, $files := $collections.Values }}
-	{{ $converted.Set $medium slice }}
+{{ range $key, $files := $collections.Values }}
+	{{ $converted.Set $key slice }}
 
 	{{ range ($files | uniq | sort) }}
 		{{ $path := .Key }}
@@ -151,7 +151,7 @@
 		-->
 
 		{{ if eq (path.Ext $css.Key) ".css" }}
-			{{ $converted.Add $medium $css }}
+			{{ $converted.Add $key $css }}
 		{{ else }}
 			{{ errorf "there was an error converting %s to css, you probably don't have the extended version of Hugo or the file is faulty" . }}
 		{{ end }}
@@ -161,9 +161,9 @@
 {{ $out := newScratch }}
 
 <!-- Bundle all CSS files. -->
-{{ range $medium, $files := $converted.Values }}
+{{ range $key, $files := $converted.Values }}
 	<!-- Construct a short bundle name. -->
-	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" "$1$2.css" $medium }}
+	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" "$1$2.css" $key }}
 	{{ $bundle := . | resources.Concat $bundleName }}
 
 	<!-- Check if we actually have content. -->
@@ -181,7 +181,31 @@
 	<!-- Check if CSS was fully purged, only minify and set in scratch if not. -->
 	{{ if and $bundle (gt (len $bundle.Content) 0) }}
 		{{ $bundle = $bundle | minify | resources.Fingerprint "md5" }}
-		{{ $out.Set $medium $bundle }}
+
+		<!-- Get all URLs contained in the bundle. -->
+		{{ $urls := slice }}
+		{{ range findRE "url\\(([^)]+)\\)" $bundle.Content }}
+			{{ $url := . |
+				strings.TrimPrefix "url(" |
+				strings.TrimSuffix ")" |
+				relURL }}
+
+			{{ $asset := resources.Get $url }}
+			{{ if not $asset }}
+				{{ $asset = resources.GetRemote $url }}
+			{{ end }}
+
+			{{ if $asset }}
+				{{ $urls = $urls | append (dict "url" $url "type" $asset.MediaType) }}
+			{{ else }}
+				{{ warnf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
+			{{ end }}
+		{{ end }}
+
+		{{ $medium := index (split $key "-") 0 }}
+		{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+		{{ $out.Set $key (dict "medium" $medium "sc" $sc "bundle" $bundle "urls" $urls) }}
 	{{ end }}
 {{ end }}
 
