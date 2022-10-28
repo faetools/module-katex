@@ -1,4 +1,4 @@
-module github.com/faetools/module-katex
+module github.com/faetools/theme-minimal
 
 go 1.19
 
