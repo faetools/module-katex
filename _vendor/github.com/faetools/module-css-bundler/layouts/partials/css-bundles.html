@@ -175,6 +175,11 @@
 				{{ $options = dict "config" "katex-postcss.config.js" }}
 			{{ end }}
 			{{ $bundle = $bundle | resources.PostCSS $options }}
+			<!--
+				Make any errors appear right away.
+				If you get an error here it means PostCSS has failed.
+			-->
+			{{ $bundle.Content }}
 		{{ end }}
 	{{ end }}
 
