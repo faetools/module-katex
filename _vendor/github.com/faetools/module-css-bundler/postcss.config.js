@@ -12,6 +12,9 @@ module.exports = {
 	plugins: {
 		"postcss-css-variables": {},
 
+		// use the contrast() function anywhere and get contrasting color
+		"postcss-contrast": {},
+
 		// tree shaking: remove all unneeded css rules
 		'@fullhuman/postcss-purgecss': {
 			content: [ './hugo_stats.json' ],
