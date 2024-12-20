@@ -1,6 +1,6 @@
 module github.com/faetools/theme-minimal/exampleSite
 
-go 1.22.0
+go 1.23.2
 
 replace github.com/faetools/module-katex => ../
 
