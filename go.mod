@@ -2,4 +2,4 @@ module github.com/faetools/module-katex
 
 go 1.23.2
 
-require github.com/faetools/module-css-bundler v0.0.0-20261224170358-915eaf7e1a2e // indirect
+require github.com/faetools/module-css-bundler v0.0.0-20261224235208-c5ff5293da99 // indirect
