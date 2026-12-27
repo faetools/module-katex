@@ -1,0 +1,10 @@
+module-katex includes KaTeX 0.13.0 (https://github.com/KaTeX/KaTeX): its
+scripts in static/katex, its stylesheet in assets/css/shortcodes/tex and its
+fonts in assets/fonts.
+
+KaTeX is licensed under the MIT License. A copy of that license is in
+static/katex/LICENSE, so that it also goes with the scripts to every site.
+
+The fonts, and glyphs from them in the scripts, are licensed under the SIL
+Open Font License, Version 1.1. A copy of that license is in
+static/katex/OFL.txt.
