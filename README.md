@@ -3,9 +3,41 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
+<h3 align="center">Formulas in Hugo pages</h3>
+
+A Hugo module that shows formulas written in TeX, in the text or on a line of their own, typeset by [KaTeX](https://katex.org). The script, the style and the fonts come with the site, so nothing is loaded from someone else's server, and only pages with a formula load the script.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-katex
+```
+
+Then write formulas with the `tex` shortcode:
+
+```go-html-template
+We can write {{< tex inline=true >}}e=mc^2{{< /tex >}} in the text, or on its own:
+
+{{< tex >}}e=mc^2{{< /tex >}}
+```
+
+Write `\lt` instead of `<` in a formula, which the browser would take for the start of a tag.
+
+Each page needs the script and the style of [module-css-bundler](https://github.com/faetools/module-css-bundler) in its head:
+
+```go-html-template
+{{ partial "inject/tex" . }}
+{{ partial "head/css" . }}
+```
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 
 ## Contributing
 
