@@ -11,8 +11,7 @@ The partials, shortcodes and render hooks of `github.com/faetools/module-katex`,
 
 inject/tex loads KaTeX and its auto-render extension from the site's katex
 folder, deferred, and renders the math in the page's body once they load,
-where a page uses the tex shortcode. It is to be replaced by the CSS and JS
-bundlers.
+where a page uses the tex shortcode.
 
 Takes `page.Page` as its dot.
 
